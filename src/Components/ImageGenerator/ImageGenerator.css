@@ -1,0 +1,86 @@
+.ai-image-generator {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin: 80px auto 40px;
+  gap: 40px;
+  font-family: 'Poppins', sans-serif;
+  background-color: #000;
+  color: #fff;
+  min-height: 100vh;
+}
+
+.header {
+  font-size: 64px;
+  font-weight: 700;
+  color: #ffffff;
+  text-align: center;
+  text-shadow: 0 0 12px rgba(255, 255, 255, 0.3);
+}
+
+.header span {
+  color: #ff4c60;
+  text-shadow: 0 0 20px rgba(255, 76, 96, 0.7);
+}
+
+.img-loading img {
+  width: 380px; /* slightly smaller */
+  border-radius: 20px;
+  box-shadow: 0 8px 24px rgba(255, 76, 96, 0.2);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.img-loading img:hover {
+  transform: scale(1.05);
+  box-shadow: 0 12px 36px rgba(255, 76, 96, 0.3);
+}
+
+.search-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+}
+
+.search-input {
+  width: 400px;
+  height: 55px;
+  border-radius: 12px;
+  background: #111;
+  border: 2px solid #ff4c60;
+  color: #fff;
+  font-size: 18px;
+  text-align: center;
+  outline: none;
+  transition: all 0.3s ease;
+}
+
+.search-input::placeholder {
+  color: #aaa;
+}
+
+.search-input:focus {
+  box-shadow: 0 0 15px rgba(255, 76, 96, 0.6);
+}
+
+/* Generate Button Box */
+.generate-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 200px;
+  height: 55px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #ff4c60, #ff6b81);
+  color: white;
+  font-size: 20px;
+  font-weight: 600;
+  cursor: pointer;
+  border: none;
+  transition: transform 0.2s ease, box-shadow 0.3s ease;
+}
+
+.generate-btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 6px 25px rgba(255, 76, 96, 0.5);
+}

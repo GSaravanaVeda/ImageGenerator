@@ -68,3 +68,49 @@ This section has moved here: [https://facebook.github.io/create-react-app/docs/d
 ### `npm run build` fails to minify
 
 This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+
+## Environment Variables
+
+This project reads the OpenAI API key from an environment variable named `REACT_APP_OPENAI_API_KEY`.
+
+- Create a local `.env` file in the project root and add:
+
+```env
+REACT_APP_OPENAI_API_KEY=your_openai_api_key_here
+```
+
+- For security, `.env` is ignored by git. Don't commit your real API key. Use `.env.example` as a template instead.
+
+If you need to change where the key is read from, update the fetch call in `src/Components/ImageGenerator/ImageGenerator.jsx`.
+
+## Using Google Gemini / Generative API
+
+This project can call either OpenAI or Google (Gemini/Generative) endpoints depending on environment variables.
+
+- Set provider in `.env`:
+
+```env
+REACT_APP_PROVIDER=google
+REACT_APP_OPENAI_API_KEY=<your_google_api_key_or_oauth_token>
+# REACT_APP_GOOGLE_ENDPOINT=https://generativelanguage.googleapis.com/v1/images:generate
+```
+
+- Important: Many Google Generative APIs require OAuth or a service-account token (Bearer token). Passing a raw API key as a Bearer token may fail. If you see authentication errors from Google, you'll need to use a service account and obtain an access token.
+
+If you prefer OpenAI, set `REACT_APP_PROVIDER=openai` and provide an OpenAI key starting with `sk-` in `REACT_APP_OPENAI_API_KEY`.
+
+## Local proxy for Google Generative API (recommended)
+
+Some Google Generative endpoints require OAuth/service-account tokens and will block browser requests due to CORS. To use Google Gemini/Generative reliably in development, run the local proxy which exchanges a service account for an access token and forwards requests.
+
+1. Create a Google service account and download the JSON key file. Keep it out of source control.
+2. Install server dependencies and start the proxy:
+
+```powershell
+npm install
+npm run server
+```
+
+3. The proxy listens on port 4000 by default. Point your frontend to the proxy by setting `REACT_APP_GOOGLE_ENDPOINT` to `http://localhost:4000/api/generate-image` in `.env`.
+
+Note: The proxy uses `google-auth-library` to obtain an access token from your service-account credentials. For production, host this proxy securely (not in the client). 
